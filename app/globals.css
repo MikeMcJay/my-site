@@ -65,8 +65,11 @@ code {
 ul, ol {
     @apply flex flex-col pl-4 gap-2;
 }
-#markdown-img {
+#markdown-img, p > img {
     @apply md:w-1/2 md:m-auto rounded-xl;
+}
+blockquote {
+    @apply border-l-4 border-sky-400 pl-4;
 }
 /* Three.js canvas styles */
 canvas {

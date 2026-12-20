@@ -111,8 +111,8 @@ function ProjectHighlight({
     }, []);
 
     return (
-        <div onClick={() => window.location.href = `project/${projectID}`} className="alt2">
-            <div className="project-highlight-container">
+        <div className="alt2">
+            <div onClick={() => window.location.href = `project/${projectID}`} className="project-highlight-container">
                 <div className={left? "project-highlight-image-container-left" : "project-highlight-image-container-right"}>
                     <img
                         className="project-highlight-image"
@@ -158,16 +158,10 @@ function OtherProjects({
     finished.setUTCSeconds(project.end.seconds);
 
     return (
-        <div key={project.title} className="other-project">
-            <Link href={`project/${projectID}`} className="alt2">
-                <h4>{project.title}</h4>
-            </Link>
-            <Link href={`project/${projectID}`} className="alt2">
-                <h5>{started.toLocaleDateString([], {month: "short", year: "numeric"})} - {finished.toLocaleDateString([], {month: "short", year: "numeric"})}</h5>
-            </Link>
-            <Link href={`project/${projectID}`} className="alt2">
-                <p>{project.subtitle}</p>  
-            </Link>
+        <div onClick={() => window.location.href = `project/${projectID}`} key={project.title} className="other-project">
+            <h4>{project.title}</h4>
+            <h5>{started.toLocaleDateString([], {month: "short", year: "numeric"})} - {finished.toLocaleDateString([], {month: "short", year: "numeric"})}</h5>
+            <p>{project.subtitle}</p>  
             <div className="project-highlight-tags-left">
                 {Object.entries(project.labels).map((tag) => (
                     <Tag key={tag[0]} tagID={tag[0]} tagName={tag[1]}/>

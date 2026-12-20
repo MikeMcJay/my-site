@@ -36,7 +36,7 @@
     @apply flex flex-col gap-5;
 }
 .article {
-    @apply rounded-md flex flex-col gap-5 p-10 bg-linear-to-tr from-gray-100 to-red-300 hover:from-gray-100 hover:to-red-400 dark:from-gray-800 dark:to-red-900 hover:dark:from-gray-700 hover:dark:to-red-800 shadow-xl transition ease-in-out hover:-translate-y-2;
+    @apply rounded-md flex flex-col gap-5 p-10 bg-linear-to-tr from-gray-100 to-red-300 hover:from-gray-100 hover:to-red-400 dark:from-gray-800 dark:to-red-900 hover:dark:from-gray-700 hover:dark:to-red-800 shadow-xl transition ease-in-out hover:-translate-y-2 cursor-pointer;
 }
 .article-tags {
     @apply flex flex-wrap gap-2 pt-5;
@@ -55,7 +55,7 @@
     @apply flex flex-col gap-5;
 }
 .project-highlight-container {
-    @apply flex flex-col md:flex-row gap-10 items-center transition ease-in-out hover:-translate-y-2;
+    @apply flex flex-col md:flex-row gap-10 items-center transition ease-in-out hover:-translate-y-2 cursor-pointer;
 }
 .project-highlight-image-container-left, .project-highlight-image-container-right {
     @apply flex basis-3/5 justify-center;
@@ -106,7 +106,7 @@
     @apply flex flex-col gap-5 items-center text-center;
 }
 .other-project {
-    @apply rounded-md flex flex-col gap-5 p-10 bg-slate-300 hover:bg-linear-to-tr hover:from-gray-50 hover:to-slate-400 dark:bg-gray-800 dark:hover:bg-linear-to-tr dark:hover:from-gray-800 dark:hover:to-gray-950 shadow-xl transition ease-in-out hover:-translate-y-2;
+    @apply rounded-md flex flex-col gap-5 p-10 bg-slate-300 hover:bg-linear-to-tr hover:from-gray-50 hover:to-slate-400 dark:bg-gray-800 dark:hover:bg-linear-to-tr dark:hover:from-gray-800 dark:hover:to-gray-950 shadow-xl transition ease-in-out hover:-translate-y-2 cursor-pointer;
 }
 .other-project-tags {
     @apply flex flex-wrap gap-2 pt-5;

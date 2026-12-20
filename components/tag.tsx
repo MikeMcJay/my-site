@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 // import resolveConfig from "tailwindcss/resolveConfig"
 import tailwindConfig from "../tailwind.config"
+import { doc, getDoc } from "firebase/firestore";
+import { db } from "../src/config";
 // Useful for getting details on the current tailwind setup
 // const fullConfig = resolveConfig(tailwindConfig);
 
@@ -14,8 +16,13 @@ export function Tag({
     const [tagNameColour, setTagNameColour] = useState("#ffffff");
     const [tagBackgroundColour, setTagBackgroundColour] = useState("#ffffff");
     useEffect(() => {
-        setTagNameColour(getColour(tagID, false));
-        setTagBackgroundColour(getColour(tagID, true));
+        const acquireLabels = async () => {
+            const tagNameColour = await getColour(tagID, false);
+            const tagBackgroundColour = await getColour(tagID, true);
+            setTagNameColour(tagNameColour);
+            setTagBackgroundColour(tagBackgroundColour);
+        }
+        acquireLabels();
     }, []);
 
     return (
@@ -27,7 +34,20 @@ export function Tag({
     )
 }
 
-function getColour(tagID: string, dark: boolean) {
+async function getColour(tagID: string, dark: boolean) {
+    const labelRef = doc(db, "styling/labels");
+    const snapshot = await getDoc(labelRef);
+    if (snapshot.get(tagID)) {
+        const hexCode = snapshot.get(tagID) as string;
+        if (dark) {
+            return hexColourWithOpacity(hexCode, 30);
+        } else {
+            return hexCode;
+        }
+    } else {
+        return "#ffffff";
+    }
+
     var tagColour = "#ffffff";
     // With tailwindcss v4, this is the new way to access colours from tailwind.config.js
     const colors = tailwindConfig.theme.extend.colors;
@@ -43,3 +63,16 @@ function getColour(tagID: string, dark: boolean) {
     })
     return tagColour;
 }
+
+export function hexColourWithOpacity(hexColor: string, percentage: number) {
+  // Ensure the hex string doesn't have an existing alpha channel
+  const cleanHex = hexColor.replace('#', '');
+  
+  // Convert percentage (0-100) to a 0-255 decimal range
+  const decimalValue = Math.round((percentage * 255) / 100);
+  
+  // Convert decimal to hexadecimal and pad with leading zero if needed
+  const hexAlpha = decimalValue.toString(16).toUpperCase().padStart(2, '0');
+  
+  return `#${cleanHex}${hexAlpha}`;
+};

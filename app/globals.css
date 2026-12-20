@@ -62,8 +62,14 @@ pre {
 code {
     @apply py-1 px-2 rounded-xl dark:bg-gray-800 bg-gray-100;
 }
-ul, ol {
-    @apply flex flex-col pl-4 gap-2;
+ul {
+    @apply list-disc pl-6;
+}
+ol {
+    @apply list-decimal pl-6;
+}
+li {
+    @apply pl-1;
 }
 #markdown-img, p > img {
     @apply md:w-1/2 md:m-auto rounded-xl;

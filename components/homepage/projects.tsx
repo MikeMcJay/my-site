@@ -38,22 +38,34 @@ export default function ProjectPanel() {
 
     // Sorted project highlights array
     const sortedProjectHighlights = Array.from(projectHighlights);
-    sortedProjectHighlights.sort((a, b) => {
-        const timeA: Date = new Date(0);
-        timeA.setUTCSeconds(a[1].end.seconds);
-        const timeB: Date = new Date(0);
-        timeB.setUTCSeconds(b[1].end.seconds);        
-        return timeB.valueOf() - timeA.valueOf()
+    sortedProjectHighlights.sort(([ , a], [ , b]) => {
+        // Sort projects with no end date first
+        const aOngoing = !a.end;
+        const bOngoing = !b.end;
+
+        if (aOngoing !== bOngoing) {
+            return aOngoing ? -1 : 1;
+        }
+
+        const aDate = (a.end ?? a.started).toMillis();
+        const bDate = (b.end ?? b.started).toMillis();
+        return bDate - aDate;
     });
 
     // Sorted other projects array
     const sortedOtherProjects = Array.from(otherProjects);
-    sortedOtherProjects.sort((a, b) => {
-        const timeA: Date = new Date(0);
-        timeA.setUTCSeconds(a[1].end.seconds);
-        const timeB: Date = new Date(0);
-        timeB.setUTCSeconds(b[1].end.seconds);        
-        return timeB.valueOf() - timeA.valueOf()
+    sortedOtherProjects.sort(([ , a], [ , b]) => {
+        // Sort projects with no end date first
+        const aOngoing = !a.end;
+        const bOngoing = !b.end;
+
+        if (aOngoing !== bOngoing) {
+            return aOngoing ? -1 : 1;
+        }
+
+        const aDate = (a.end ?? a.started).toMillis();
+        const bDate = (b.end ?? b.started).toMillis();
+        return bDate - aDate;
     });
 
     return (

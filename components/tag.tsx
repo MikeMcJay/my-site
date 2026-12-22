@@ -13,55 +13,61 @@ export function Tag({
     tagID: string
     tagName: string
 }) {
-    const [tagNameColour, setTagNameColour] = useState("#ffffff");
-    const [tagBackgroundColour, setTagBackgroundColour] = useState("#ffffff");
+    const [tagNameColour, setTagNameColour] = useState<string>();
+    const [tagNameBackground, setTagNameBackground] = useState<{isSolid: boolean, colour: string}>();
+
     useEffect(() => {
         const acquireLabels = async () => {
-            const tagNameColour = await getColour(tagID, false);
-            const tagBackgroundColour = await getColour(tagID, true);
-            setTagNameColour(tagNameColour);
-            setTagBackgroundColour(tagBackgroundColour);
+            const snapshot = await getColour(tagID);
+
+            const tagColourBackground = 
+                typeof snapshot === "string"
+                    ? hexColourWithOpacity(snapshot, 30)
+                    : `linear-gradient(90deg, ${snapshot
+                        .map((colour) => hexColourWithOpacity(colour, 30))
+                        .join(", ")})`;
+            setTagNameBackground({isSolid: typeof snapshot === "string", colour: tagColourBackground});
+
+            const textColour = Array.isArray(snapshot)
+                ? snapshot[0]
+                : snapshot;
+            setTagNameColour(textColour);
         }
         acquireLabels();
     }, []);
 
     return (
         <div key={tagID}>
-            <div className="tag-container" style={{ backgroundColor: tagBackgroundColour }}>
-                <p className="" style={{ color: tagNameColour }}>{tagName}</p>
-            </div>
+            {tagNameColour && (
+                <div className="tag-container" style={ 
+                    tagNameBackground.isSolid ? 
+                        { backgroundColor: tagNameBackground.colour } : 
+                        { backgroundImage: tagNameBackground.colour }}>
+                    <p style={{ color: tagNameColour }}>{tagName}</p>
+                </div>
+            )}
         </div>
     )
 }
 
-async function getColour(tagID: string, dark: boolean) {
+async function getColour(tagID: string) {
     const labelRef = doc(db, "styling/labels");
     const snapshot = await getDoc(labelRef);
-    if (snapshot.get(tagID)) {
-        const hexCode = snapshot.get(tagID) as string;
-        if (dark) {
-            return hexColourWithOpacity(hexCode, 30);
-        } else {
-            return hexCode;
-        }
-    } else {
-        return "#ffffff";
+    
+    const value = snapshot.get(tagID);
+
+    // Rule out if the value is a string first
+    if (typeof value === "string") {
+        return value;
     }
 
-    var tagColour = "#ffffff";
-    // With tailwindcss v4, this is the new way to access colours from tailwind.config.js
-    const colors = tailwindConfig.theme.extend.colors;
-    Object.entries(colors).map((colour) => {
-        if (tagID === colour[0]) {
-            Object.entries(colour[1]).map((variant) => {
-                const tagShade = dark? "200" : "50";
-                if (tagShade === variant[0]) {
-                    tagColour = variant[1] as string;
-                }
-            })
-        }
-    })
-    return tagColour;
+    // If it's an array
+    if (Array.isArray(value)) {
+        const hexCodes = value as string[];
+        return hexCodes;
+    }
+
+    return "#ffffff";
 }
 
 export function hexColourWithOpacity(hexColor: string, percentage: number) {
